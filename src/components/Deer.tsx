@@ -140,7 +140,7 @@ export function Deer(props: GroupProps) {
   useLayoutEffect(() => {if(skin.current){skin.current.add(rig.base);skin.current.bind(rig.skeleton)} return()=>{Object.values(assets).forEach(a=>a.dispose());rig.skeleton.dispose()}}, [assets,rig])
   useFrame((_, rawDelta) => {
     if (!root.current) return
-    const dt = Math.min(rawDelta, .05)
+    const dt = Math.max(0, Math.min(rawDelta, .05))
     elapsed.current += dt
     if (!reducedMotion.matches) {
       const distance = root.current.position.distanceTo(camera.position)
